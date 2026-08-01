@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>БрокерСити | Агентство недвижимости и&nbsp;Юридический центр в&nbsp;Клину</title>
+  <meta name="description" content="Агентство недвижимости и&nbsp;юридические услуги «БрокерСити» в&nbsp;г.&nbsp;Клин. Продажа и&nbsp;покупка квартир, юридическое сопровождение сделок, оформление ипотеки и&nbsp;недвижимости. Звоните: +7 (903) 297-03-95.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Interactive Map Engine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME ENGINE
+       ========================================================================== */
+    :root {
+      /* Light Theme */
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #94A3B8;
+      
+      --accent: #C2410C; /* Deep Rust Gold / Amber */
+      --accent-hover: #9A3412;
+      --accent-light: rgba(194, 65, 12, 0.1);
+      --accent-glow: rgba(194, 65, 12, 0.25);
+      
+      --border-color: #E2E8F0;
+      --border-focus: #CBD5E1;
+      
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --header-height: 80px;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Theme */
+      --bg-primary: #0A0E17;
+      --bg-secondary: #121824;
+      --bg-card: #161E2E;
+      --bg-elevated: #1F293D;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --accent-light: rgba(234, 88, 12, 0.15);
+      --accent-glow: rgba(234, 88, 12, 0.3);
+      
+      --border-color: #26334D;
+      --border-focus: #334155;
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden !important;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 60px 0;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid rgba(194, 65, 12, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 48px auto;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(248, 250, 252, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .header {
+      background: rgba(10, 14, 23, 0.85);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Eye-Catching Winking Theme Switcher Animation */
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      animation: themeToggleWink 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .theme-toggle::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      animation: themeToggleGlow 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    @keyframes themeToggleWink {
+      0%, 75%, 100% { transform: scale(1) rotate(0deg); }
+      80% { transform: scale(1.18) rotate(-14deg); }
+      85% { transform: scale(1.22) rotate(14deg); }
+      90% { transform: scale(1.15) rotate(-8deg); }
+      95% { transform: scale(1.05) rotate(0deg); }
+    }
+
+    @keyframes themeToggleGlow {
+      0%, 75%, 100% { transform: scale(1); opacity: 0; }
+      82% { transform: scale(1.3); opacity: 0.6; }
+      90% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-main);
+      padding: 4px;
+    }
+
+    @media (max-width: 992px) {
+      .nav-links, .header-phone {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 199;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .drawer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .drawer-nav a {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: calc(var(--header-height) + 60px);
+      padding-bottom: 80px;
+      background: radial-gradient(circle at top right, var(--accent-light) 0%, transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 34px;
+      }
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-features {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .hero-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Hero Interactive Preview Card */
+    .hero-preview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+
+    .preview-tab {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      background: none;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-muted);
+    }
+
+    .preview-tab.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .svg-viewer {
+      width: 100%;
+      height: 260px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed var(--border-focus);
+    }
+
+    /* ==========================================================================
+       4. PAINS & SOLUTIONS
+       ========================================================================== */
+    .pains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .pain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .pain-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pain-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(239, 68, 68, 0.1);
+      color: #EF4444;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .pain-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pain-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .solution-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    /* ==========================================================================
+       5. SERVICES SECTION
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .service-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================================================
+       6. WORKFLOW
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      position: relative;
+    }
+
+    .step-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. ESTIMATOR / QUIZ CALCULATOR
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .quiz-card {
+        padding: 24px;
+      }
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px 0;
+    }
+
+    .quiz-option {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .quiz-option:hover, .quiz-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+    }
+
+    /* ==========================================================================
+       8. ABOUT US SECTION
+       ========================================================================== */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .about-box {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .stat-item {
+      background: var(--bg-elevated);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-val {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       9. FAQ ACCORDION
+       ========================================================================== */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-header {
+      padding: 20px 24px;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      padding: 0 24px 20px 24px;
+      color: var(--text-muted);
+      font-size: 15px;
+      display: none;
+      border-top: 1px solid transparent;
+    }
+
+    .faq-item.active .faq-body {
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. CONTACTS & FOOTER
+       ========================================================================== */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 32px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      background: var(--bg-primary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Mobile Sticky Bar */
+    .mobile-contact-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+      z-index: 90;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+    }
+
+    @media (max-width: 768px) {
+      .mobile-contact-bar {
+        display: block;
+      }
+      body {
+        padding-bottom: 70px;
+      }
+    }
+
+    .mobile-contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Online Consultant Widget */
+    .consultant-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 95;
+    }
+
+    @media (max-width: 768px) {
+      .consultant-widget {
+        bottom: 80px;
+        right: 16px;
+      }
+    }
+
+    .consultant-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .consultant-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .chat-box {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      width: 320px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-box.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .chat-messages {
+      padding: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .msg-bot {
+      background: var(--bg-elevated);
+      padding: 10px 14px;
+      border-radius: 12px 12px 12px 2px;
+      color: var(--text-main);
+    }
+
+    .msg-user {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 10px 14px;
+      border-radius: 12px 12px 2px 12px;
+      align-self: flex-end;
+      font-weight: 600;
+    }
+
+    .chat-quick-replies {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quick-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Modal Windows */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <span>БрокерСити</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#pains">Решения</a></li>
+        <li><a href="#workflow">Этапы</a></li>
+        <li><a href="#calculator">Расчёт</a></li>
+        <li><a href="#about">О&nbsp;компании</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="tel:+79032970395" class="phone-link header-phone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="nowrap">+7 (903) 297-03-95</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Переключить тему">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="btn btn-primary" onclick="openModal('Получить консультацию риелтора')">Заказать звонок</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div>
+      <div class="drawer-header">
+        <span class="logo">БрокерСити</span>
+        <button class="modal-close" onclick="closeDrawer()">&times;</button>
+      </div>
+      <ul class="drawer-nav">
+        <li><a href="#services" onclick="closeDrawer()">Услуги</a></li>
+        <li><a href="#pains" onclick="closeDrawer()">Решения</a></li>
+        <li><a href="#workflow" onclick="closeDrawer()">Этапы</a></li>
+        <li><a href="#calculator" onclick="closeDrawer()">Расчёт</a></li>
+        <li><a href="#about" onclick="closeDrawer()">О&nbsp;компании</a></li>
+        <li><a href="#faq" onclick="closeDrawer()">FAQ</a></li>
+        <li><a href="#contacts" onclick="closeDrawer()">Контакты</a></li>
+      </ul>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <a href="tel:+79032970395" class="btn btn-outline" style="width: 100%;">+7 (903) 297-03-95</a>
+      <button class="btn btn-primary" style="width: 100%;" onclick="closeDrawer(); openModal('Оставить заявку')">Консультация</button>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content fade-in">
+        <div class="badge">Агентство недвижимости и&nbsp;Юридические услуги • г.&nbsp;Клин</div>
+        <h1>Надёжные сделки с&nbsp;недвижимостью и&nbsp;полная юридическая защита</h1>
+        <p>Покупка, продажа, оформление ипотеки, приватизация и&nbsp;проверка юридической чистоты объектов в&nbsp;Клину и&nbsp;Московской области.</p>
+        
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openModal('Бесплатная оценка недвижимости')">Бесплатная оценка объекта</button>
+          <a href="#calculator" class="btn btn-secondary">Подбор услуги</a>
+        </div>
+
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>100% юридическая чистота</span>
+          </div>
+          <div class="hero-feature-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Без скрытых комиссий</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Preview Card -->
+      <div class="hero-preview-card fade-in">
+        <div class="preview-tabs">
+          <button class="preview-tab active" onclick="switchTab(this, 'scheme1')">Покупка</button>
+          <button class="preview-tab" onclick="switchTab(this, 'scheme2')">Продажа</button>
+          <button class="preview-tab" onclick="switchTab(this, 'scheme3')">Ипотека &amp; Юрпомощь</button>
+        </div>
+
+        <div class="svg-viewer" id="svgViewer">
+          <svg id="dynamicSvg" width="220" height="180" viewBox="0 0 200 160" fill="none">
+            <rect x="20" y="30" width="160" height="110" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M20 75 H180" stroke="var(--border-color)" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="60" cy="110" r="18" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="140" cy="110" r="18" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="100" y="22" fill="var(--text-main)" font-weight="700" font-size="11" text-anchor="middle">БРОКЕРСИТИ • КЛИН</text>
+            <text x="100" y="55" fill="var(--text-muted)" font-weight="600" font-size="12" text-anchor="middle">Гарантия безопасности сделки</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINS & SOLUTIONS -->
+  <section class="section-padding" id="pains" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Решаемые риски</div>
+        <h2 class="section-title">С&nbsp;какими сложностями сталкиваются при сделках</h2>
+        <p class="section-subtitle">Мы&nbsp;ликвидируем юридические риски и&nbsp;обеспечиваем выгодные условия.</p>
+      </div>
+
+      <div class="pains-grid">
+        <div class="pain-card fade-in">
+          <span class="pain-badge">Риск №1</span>
+          <h3 class="pain-title">Скрытые обременения и&nbsp;долги</h3>
+          <p class="pain-desc">Риск остаться без квартиры или денег из-за арестов, прав третьих лиц или судебных притязаний.</p>
+          <div class="solution-badge">Наше решение: Глубокий аудит объекта по 15+ реестрам</div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <span class="pain-badge">Риск №2</span>
+          <h3 class="pain-title">Заниженная оценка стоимости</h3>
+          <p class="pain-desc">Продажа недвижимости ниже рыночной цены из-за спешки или неграмотного продвижения.</p>
+          <div class="solution-badge">Наше решение: Экспертная аналитика и&nbsp;максимальный чек</div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <span class="pain-badge">Риск №3</span>
+          <h3 class="pain-title">Отказы банков по&nbsp;ипотеке</h3>
+          <p class="pain-desc">Затягивание сроков, неверное оформление документов и&nbsp;высокая процентная ставка.</p>
+          <div class="solution-badge">Наше решение: Партнёрские программы и&nbsp;одобрение 95%</div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <span class="pain-badge">Риск №4</span>
+          <h3 class="pain-title">Сложности с&nbsp;документами и&nbsp;сертификатами</h3>
+          <p class="pain-desc">Задержки при работе с&nbsp;материнским капиталом, приватизацией или наследством.</p>
+          <div class="solution-badge">Наше решение: Полное сопровождение «под ключ»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="section-padding" id="services">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Наши направления</div>
+        <h2 class="section-title">Услуги агентства «БрокерСити»</h2>
+        <p class="section-subtitle">Профессиональный комплекс услуг в&nbsp;области недвижимости и&nbsp;права в&nbsp;Клину.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <h3 class="service-title">Купля-продажа недвижимости</h3>
+            <p class="service-desc">Покупка и&nbsp;продажа квартир, комнат, домов, участков и&nbsp;коммерческих объектов в&nbsp;Клину.</p>
+            <ul class="service-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Быстрый поиск покупателя или объекта</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Организация показов и&nbsp;переговоров</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Безопасные взаиморасчеты</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('Купля-продажа недвижимости')">Получить консультацию</button>
+        </div>
+
+        <div class="service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <h3 class="service-title">Юридическое сопровождение</h3>
+            <p class="service-desc">Правовой анализ договоров, проверка собственников, узаконивание перепланировок и&nbsp;приватизация.</p>
+            <ul class="service-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Аудит юридической чистоты</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Составление договоров купли-продажи/дарения</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Оформление прав собственности</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('Юридическое сопровождение')">Получить консультацию</button>
+        </div>
+
+        <div class="service-card fade-in">
+          <div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                <line x1="1" y1="10" x2="23" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="service-title">Ипотека &amp; Сертификаты</h3>
+            <p class="service-desc">Помощь в&nbsp;получении ипотечного кредита, работа с&nbsp;материнским капиталом и&nbsp;субсидиями.</p>
+            <ul class="service-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Подача одной заявки в несколько банков</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Подбор программы со сниженной ставкой</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Оформление военных и жилищных сертификатов</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('Ипотека и Сертификаты')">Получить консультацию</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW STEPS -->
+  <section class="section-padding" id="workflow" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Этапы работы</div>
+        <h2 class="section-title">Как проходить подготовку сделки</h2>
+        <p class="section-subtitle">Прозрачный алгоритм действий от первой консультации до получения ключей.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card fade-in">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Консультация и&nbsp;задача</h3>
+          <p class="step-desc">Обсуждаем ваши требования, оцениваем рыночную стоимость и&nbsp;составляем план действий.</p>
+        </div>
+
+        <div class="step-card fade-in">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Проверка документов</h3>
+          <p class="step-desc">Юристы проводят тщательную экспертизу объекта, собственников и&nbsp;истории сделок.</p>
+        </div>
+
+        <div class="step-card fade-in">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Согласование и&nbsp;аванс</h3>
+          <p class="step-desc">Фиксируем условия сделки, готовя предварительный договор и&nbsp;безопасный авансовый платеж.</p>
+        </div>
+
+        <div class="step-card fade-in">
+          <div class="step-num">04</div>
+          <h3 class="step-title">Подписание и&nbsp;регистрация</h3>
+          <p class="step-desc">Проводим сделку в&nbsp;банке или МФЦ с&nbsp;гарантированным зачислением средств и&nbsp;передачей объекта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ CALCULATOR -->
+  <section class="section-padding" id="calculator">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Онлайн-подбор</div>
+        <h2 class="section-title">Рассчитайте условия по вашей сделке</h2>
+        <p class="section-subtitle">Ответьте на&nbsp;3&nbsp;коротких вопроса и&nbsp;получите предварительный расчёт от&nbsp;риелтора.</p>
+      </div>
+
+      <div class="quiz-card fade-in">
+        <!-- Quiz Step 1 -->
+        <div class="quiz-step active" id="quizStep1">
+          <h3 style="font-size: 20px; font-weight: 700; text-align: center;">Шаг 1: Какая услуга вас интересует?</h3>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Продать недвижимость')">Продать недвижимость</div>
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Купить квартиру/дом')">Купить квартиру/дом</div>
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Юридическое сопровождение / Ипотека')">Юридическое сопровождение / Ипотека</div>
+          </div>
+        </div>
+
+        <!-- Quiz Step 2 -->
+        <div class="quiz-step" id="quizStep2">
+          <h3 style="font-size: 20px; font-weight: 700; text-align: center;">Шаг 2: Укажите тип объекта</h3>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Квартира / Комната')">Квартира / Комната</div>
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Дом / Коттедж / Участок')">Дом / Коттедж / Участок</div>
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Коммерческая недвижимость')">Коммерческая недвижимость</div>
+          </div>
+        </div>
+
+        <!-- Quiz Step 3 -->
+        <div class="quiz-step" id="quizStep3">
+          <h3 style="font-size: 20px; font-weight: 700; text-align: center;">Шаг 3: Каковы желаемые сроки?</h3>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Срочно (в течение 1-2 недель)')">Срочно (1-2 недели)</div>
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Стандартно (в течение месяца)')">Стандартно (в течение месяца)</div>
+            <div class="quiz-option" onclick="selectQuizOption(this, 'Планирую на будущее')">Планирую на будущее</div>
+          </div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn btn-secondary" id="quizPrevBtn" onclick="prevQuizStep()" style="visibility: hidden;">Назад</button>
+          <span style="font-size: 14px; font-weight: 600; color: var(--text-muted);" id="quizStepIndicator">Шаг 1 из 3</span>
+          <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuizStep()">Далее</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section class="section-padding" id="about" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="about-box fade-in">
+        <div>
+          <div class="badge">О компании</div>
+          <h2 class="section-title" style="font-size: 32px;">Ваш надёжный партнёр по&nbsp;недвижимости в&nbsp;г.&nbsp;Клин</h2>
+          <p style="color: var(--text-muted); margin-bottom: 20px;">«БрокерСити» специализируется на риелторских и юридических услугах в Клину и Московской области. Мы обеспечиваем полное сопровождение сделок любой сложности.</p>
+          <p style="color: var(--text-muted); margin-bottom: 28px;">Каждый клиент получает индивидуального специалиста, персональную проверку юридических документов и фиксацию всех гарантий в официальном договоре.</p>
+          <button class="btn btn-primary" onclick="openModal('Подробности об агентстве БрокерСити')">Получить консультацию</button>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-val">100%</div>
+            <div class="stat-lbl">Юридическая проверка объектов</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">0 ₽</div>
+            <div class="stat-lbl">Скрытых комиссий и наценок</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">Клин</div>
+            <div class="stat-lbl">Глубокое знание локального рынка</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">95%</div>
+            <div class="stat-lbl">Одобрения ипотечных заявок</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding" id="faq">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Частые вопросы</div>
+        <h2 class="section-title">Вопросы и ответы</h2>
+        <p class="section-subtitle">Ответы на ключевые вопросы клиентов по операциям с недвижимостью.</p>
+      </div>
+
+      <div class="faq-container fade-in">
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <span>Как проверяется юридическая чистота квартиры?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="faq-body">
+            Наши юристы проверяют историю перехода прав собственности, отсутствие обременений, долгов по коммунальным платежам, дееспособность продавцов и возможные риски банкротства.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <span>Помогаете ли вы одобрить ипотеку при сложностях с доходом?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="faq-body">
+            Да, мы сотрудничаем с крупнейшими банками и помогаем сформировать корректный пакет документов для повышения шанса одобрения ипотеки со сниженной процентной ставкой.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <span>Сколько стоят услуги агентства «БрокерСити»?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="faq-body">
+            Стоимость услуг фиксируется в официальном договоре после первой консультации и оценки задачи. Никаких скрытых платежей или необоснованных комиссий.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <span>Работаете ли вы с материнским капиталом и сертификатами?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="faq-body">
+            Да, мы полностью сопровождаем сделки с использованием материнского капитала, военной ипотеки, а также социальных и жилищных сертификатов.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS & FOOTER -->
+  <section class="section-padding" id="contacts" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="contacts-grid fade-in">
+        <div class="contact-card">
+          <div class="badge">Контакты</div>
+          <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 24px;">Свяжитесь с «БрокерСити»</h2>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </div>
+            <div>
+              <div style="font-size: 13px; color: var(--text-muted);">Телефоны для связи</div>
+              <a href="tel:+79032970395" style="font-weight: 700; font-size: 18px; display: block;">+7 (903) 297-03-95</a>
+              <a href="tel:+79255023186" style="font-weight: 600; font-size: 15px; color: var(--text-muted);">+7 (925) 502-31-86</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <div style="font-size: 13px; color: var(--text-muted);">Адрес офиса</div>
+              <div style="font-weight: 600;">г.&nbsp;Клин, ул.&nbsp;Новоямская, д.&nbsp;4</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Доп. ориентир: ТЦ «Бутик Центр», ул.&nbsp;Гагарина, 26Б</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="openModal('Заявка с сайта БрокерСити')">Написать нам</button>
+        </div>
+
+        <div class="contact-card" style="padding: 0; overflow: hidden; position: relative; min-height: 380px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+          <div id="interactiveMap" style="width: 100%; height: 100%; min-height: 380px; z-index: 1;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Агентство недвижимости «БрокерСити» (г.&nbsp;Клин). Все права защищены.</div>
+      <div>Политика конфиденциальности</div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Contact Bar -->
+  <div class="mobile-contact-bar">
+    <div class="mobile-contact-inner">
+      <a href="tel:+79032970395" class="btn btn-secondary" style="padding: 10px;">Позвонить</a>
+      <button class="btn btn-primary" style="padding: 10px;" onclick="openModal('Быстрый запрос с мобильного')">Написать</button>
+    </div>
+  </div>
+
+  <!-- Online Consultant Widget -->
+  <div class="consultant-widget">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-header">
+        <div class="chat-avatar">Б</div>
+        <div>
+          <div style="font-weight: 700; font-size: 14px;">Консультант БрокерСити</div>
+          <div style="font-size: 11px; opacity: 0.8;">Онлайн</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg-bot">Здравствуйте! Подсказать по покупке, продаже или юридической проверке недвижимости в Клину?</div>
+      </div>
+      <div class="chat-quick-replies">
+        <button class="quick-btn" onclick="sendChatMessage('Хочу оценить стоимость квартиры')">Оценка квартиры</button>
+        <button class="quick-btn" onclick="sendChatMessage('Нужна помощь с ипотекой')">Консультация по ипотеке</button>
+        <button class="quick-btn" onclick="sendChatMessage('Нужна проверка документов')">Проверка документов</button>
+      </div>
+    </div>
+    <button class="consultant-btn" id="chatToggleBtn" aria-label="Чат с консультантом">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Modal Window -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;" id="modalTitle">Заявка на консультацию</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Оставьте номер телефона, и специалист «БрокерСити» перезвонит вам в течение 10 минут.</p>
+      
+      <form onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Ваше имя</label>
+          <input type="text" class="form-input" placeholder="Иван" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Телефон для связи</label>
+          <input type="tel" class="form-input" placeholder="+7 (999) 000-00-00" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 1. Theme Switcher Engine
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const htmlElement = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    htmlElement.setAttribute('data-theme', savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      htmlElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // 2. Mobile Drawer Navigation
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+
+    function openDrawer() {
+      mobileDrawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+    }
+
+    hamburgerBtn.addEventListener('click', openDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // 3. Modal Windows Logic
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function openModal(serviceName) {
+      if (serviceName) {
+        modalTitle.textContent = serviceName;
+      }
+      modalOverlay.classList.add('open');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+    }
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert('Спасибо за заявку! Специалист агентства «БрокерСити» свяжется с вами в течение 10 минут.');
+      closeModal();
+    }
+
+    // 4. Interactive Quiz Logic
+    let currentQuizStep = 1;
+    let selectedQuizOptions = {};
+
+    function selectQuizOption(element, optionValue) {
+      const parent = element.parentElement;
+      const options = parent.querySelectorAll('.quiz-option');
+      options.forEach(opt => opt.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedQuizOptions[currentQuizStep] = optionValue;
+    }
+
+    function updateQuizUI() {
+      document.querySelectorAll('.quiz-step').forEach((step, idx) => {
+        step.classList.toggle('active', idx + 1 === currentQuizStep);
+      });
+
+      const prevBtn = document.getElementById('quizPrevBtn');
+      const nextBtn = document.getElementById('quizNextBtn');
+      const indicator = document.getElementById('quizStepIndicator');
+
+      prevBtn.style.visibility = currentQuizStep === 1 ? 'hidden' : 'visible';
+      indicator.textContent = `Шаг ${currentQuizStep} из 3`;
+
+      if (currentQuizStep === 3) {
+        nextBtn.textContent = 'Получить расчёт';
+      } else {
+        nextBtn.textContent = 'Далее';
+      }
+    }
+
+    function nextQuizStep() {
+      if (currentQuizStep < 3) {
+        currentQuizStep++;
+        updateQuizUI();
+      } else {
+        openModal('Результат расчёта по недвижимости');
+      }
+    }
+
+    function prevQuizStep() {
+      if (currentQuizStep > 1) {
+        currentQuizStep--;
+        updateQuizUI();
+      }
+    }
+
+    // 5. FAQ Accordion Toggle
+    function toggleFaq(headerElement) {
+      const faqItem = headerElement.parentElement;
+      const isActive = faqItem.classList.contains('active');
+      
+      document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+      
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    }
+
+    // 6. Consultant Chat Logic
+    const chatToggleBtn = document.getElementById('chatToggleBtn');
+    const chatBox = document.getElementById('chatBox');
+    const chatMessages = document.getElementById('chatMessages');
+
+    chatToggleBtn.addEventListener('click', () => {
+      chatBox.classList.toggle('open');
+    });
+
+    function sendChatMessage(text) {
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg-user';
+      userMsg.textContent = text;
+      chatMessages.appendChild(userMsg);
+
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg-bot';
+        botMsg.textContent = 'Спасибо! Специалист «БрокерСити» подключится и ответить вам прямо сейчас или перезвонит по номеру +7 (903) 297-03-95.';
+        chatMessages.appendChild(botMsg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 700);
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // 7. Dynamic SVG Switcher
+    function switchTab(btn, scheme) {
+      document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      const svgViewer = document.getElementById('dynamicSvg');
+      if (scheme === 'scheme1') {
+        svgViewer.innerHTML = `
+          <rect x="20" y="30" width="160" height="110" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M20 75 H180" stroke="var(--border-color)" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="110" r="18" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="140" cy="110" r="18" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="100" y="22" fill="var(--text-main)" font-weight="700" font-size="11" text-anchor="middle">ПОКУПКА ОБЪЕКТА</text>
+          <text x="100" y="55" fill="var(--text-muted)" font-weight="600" font-size="12" text-anchor="middle">Полная проверка и выгода</text>
+        `;
+      } else if (scheme === 'scheme2') {
+        svgViewer.innerHTML = `
+          <rect x="20" y="30" width="160" height="110" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="2"/>
+          <polygon points="100,45 150,85 50,85" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="70" y="85" width="60" height="45" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="100" y="22" fill="var(--text-main)" font-weight="700" font-size="11" text-anchor="middle">ПРОДАЖА ОБЪЕКТА</text>
+        `;
+      } else {
+        svgViewer.innerHTML = `
+          <rect x="20" y="30" width="160" height="110" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M50 60 L150 60 M50 90 L150 90 M50 120 L110 120" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <text x="100" y="22" fill="var(--text-main)" font-weight="700" font-size="11" text-anchor="middle">ЮРИДИЧЕСКИЙ АУДИТ</text>
+        `;
+      }
+    }
+
+    // 8. Intersection Observer for Fade-in Animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // 9. Leaflet Interactive Map Engine (г. Клин)
+    document.addEventListener('DOMContentLoaded', function() {
+      const mapContainer = document.getElementById('interactiveMap');
+      if (mapContainer && typeof L !== 'undefined') {
+        const lat = 56.3316;
+        const lng = 36.7289;
+        const map = L.map('interactiveMap', {
+          center: [lat, lng],
+          zoom: 14,
+          scrollWheelZoom: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        const customPin = L.divIcon({
+          className: 'custom-map-pin',
+          html: `<div style="background:var(--accent); width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 6px 16px rgba(0,0,0,0.3); border:2px solid #fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>`,
+          iconSize: [38, 38],
+          iconAnchor: [19, 38],
+          popupAnchor: [0, -38]
+        });
+
+        L.marker([lat, lng], { icon: customPin }).addTo(map)
+          .bindPopup('<div style="text-align:center; font-family:Inter,sans-serif; padding:4px;"><b>БрокерСити • г. Клин</b><br>ул.&nbsp;Новоямская,&nbsp;д.&nbsp;4<br><small style="color:#666;">+7 (903) 297-03-95</small></div>')
+          .openPopup();
+      }
+    });
+  </script>
+</body>
+</html>
